@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071525">
+  <title>GoalSure Predictions</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">GS</span>
+      <span>GoalSure <b>Predictions</b></span>
+    </a>
+    <div class="account">
+      <span id="user-email" class="muted"></span>
+      <button id="logout-btn" class="button button-quiet hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auth-panel" class="auth-panel">
+      <div class="eyebrow">SMART FOOTBALL INSIGHTS</div>
+      <h1>Welcome to <span>GoalSure</span></h1>
+      <p class="muted">Sign in or create a member account to view predictions.</p>
+
+      <form id="auth-form">
+        <label>Email address
+          <input id="email" type="email" required placeholder="you@example.com">
+        </label>
+        <label>Password
+          <input id="password" type="password" minlength="6" required placeholder="At least 6 characters">
+        </label>
+        <div class="auth-actions">
+          <button class="button" type="submit">Sign in</button>
+          <button class="button button-outline" type="button" id="signup-btn">Create account</button>
+        </div>
+      </form>
+      <p id="auth-message" class="message"></p>
+    </section>
+
+    <section id="app-panel" class="hidden">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">MATCH CENTRE</div>
+          <h1>Today's <span>Predictions</span></h1>
+          <p class="muted">Upcoming fixtures with statistical score estimates.</p>
+        </div>
+        <button id="refresh-btn" class="button">Refresh matches</button>
+      </div>
+
+      <div class="notice">
+        Predictions are statistical estimates, not guaranteed outcomes.
+      </div>
+
+      <div id="status" class="message">Loading predictions...</div>
+      <div id="matches" class="match-grid"></div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> GoalSure Predictions · For information only</footer>
+  <script src="app.js"></script>
+</body>
+</html>
